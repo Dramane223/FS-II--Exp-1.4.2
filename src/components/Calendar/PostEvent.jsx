@@ -2,7 +2,6 @@ import React from 'react';
 
 function PostEvent({ post, onClick }) {
   const handleDragStart = (e) => {
-    // Store the post id so the drop target knows which post is being moved
     e.dataTransfer.setData('text/plain', post.id);
     e.dataTransfer.effectAllowed = 'move';
   };
@@ -20,4 +19,4 @@ function PostEvent({ post, onClick }) {
   );
 }
 
-export default PostEvent;
+export default React.memo(PostEvent);

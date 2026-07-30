@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import DayCell from './DayCell';
 import PostModal from './PostModal';
@@ -12,6 +12,10 @@ import {
 import './Calendar.css';
 
 const WEEKDAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+// Stable reference so React.memo doesn't see a "new" array on every render
+// for day cells that have no posts
+const EMPTY_POSTS = [];
 
 function Calendar() {
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -31,39 +35,42 @@ function Calendar() {
     return map;
   }, [posts]);
 
-  const goToPreviousMonth = () => {
+  const goToPreviousMonth = useCallback(() => {
     setCurrentDate(
       (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1)
     );
-  };
+  }, []);
 
-  const goToNextMonth = () => {
+  const goToNextMonth = useCallback(() => {
     setCurrentDate(
       (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1)
     );
-  };
+  }, []);
 
-  const handleDayClick = (date) => {
+  const handleDayClick = useCallback((date) => {
     setModalState({
       mode: 'create',
       date: formatDateKey(date),
       existingPost: null,
     });
-  };
+  }, []);
 
-  const handlePostClick = (post) => {
+  const handlePostClick = useCallback((post) => {
     setModalState({
       mode: 'edit',
       date: post.date,
       existingPost: post,
     });
-  };
+  }, []);
 
-  const handlePostDrop = (postId, newDate) => {
-    dispatch(movePost({ id: postId, newDate: formatDateKey(newDate) }));
-  };
+  const handlePostDrop = useCallback(
+    (postId, newDate) => {
+      dispatch(movePost({ id: postId, newDate: formatDateKey(newDate) }));
+    },
+    [dispatch]
+  );
 
-  const closeModal = () => setModalState(null);
+  const closeModal = useCallback(() => setModalState(null), []);
 
   return (
     <div className="calendar">
@@ -89,7 +96,7 @@ function Calendar() {
               key={dateKey}
               date={day}
               isCurrentMonth={isSameMonth(day, currentDate)}
-              posts={postsByDate[dateKey] || []}
+              posts={postsByDate[dateKey] || EMPTY_POSTS}
               onDayClick={handleDayClick}
               onPostClick={handlePostClick}
               onPostDrop={handlePostDrop}

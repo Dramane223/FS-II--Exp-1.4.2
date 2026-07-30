@@ -1,43 +1,40 @@
 # DRAMANE TRAORE
 # 24BCY70270
-# Interactive Post Scheduling Calendar
+# Calendar Performance Optimization & Testing
 
-A React application that demonstrates an interactive calendar interface for scheduling and managing social media posts, with drag-and-drop rescheduling.
+A React application demonstrating rendering performance optimization and automated testing strategies applied to an interactive post scheduling calendar.
 
 ## Features
-- Monthly calendar view with previous/next navigation
-- Posts mapped dynamically to their scheduled dates
-- Click on an empty date to create a new post
-- Click on an existing post to view, edit, or delete it
-- Drag-and-drop to reschedule posts between dates
-- Hover shadow effect on calendar cells for visual feedback
-- Centralized state management with Redux Toolkit
+- Memoized components using `React.memo` (`DayCell`, `PostEvent`)
+- Stable function references using `useCallback` for all event handlers
+- Cached expensive computations using `useMemo` (calendar grid generation, post grouping by date)
+- Stable default reference to prevent unnecessary re-renders on empty arrays
+- Unit tests for Redux logic (add, update, move, delete posts)
+- Component tests for rendering and user interactions (click, create, edit, delete)
 
-## Demo Actions
+## Optimization Techniques
 ```text
-Create
-- Click any empty day cell
-- Fill in title, time, and platform
+React.memo
+- Skips re-rendering a component if its props haven't changed
 
-Edit
-- Click an existing post
-- Update fields and save changes
+useCallback
+- Keeps function references stable across renders
+- Prevents React.memo from being invalidated by new function props
 
-Delete
-- Click an existing post
-- Use the delete button in the modal
+useMemo
+- Caches the generated calendar grid
+- Caches posts grouped by date
 
-Reschedule
-- Drag a post onto a different day cell
+Stable empty reference
+- Avoids creating a new array on every render for days with no posts
 ```
 
 ## Technologies
 - React
 - Redux Toolkit
 - date-fns
-- HTML5 Drag-and-Drop API
-- JavaScript
-- CSS
+- Jest
+- React Testing Library
 
 ## Run the Project
 ```bash
@@ -45,5 +42,10 @@ npm install
 npm start
 ```
 
+## Run the Tests
+```bash
+npm test
+```
+
 ## Note
-This project is an educational frontend-only demonstration of an interactive scheduling calendar. Post data is managed entirely on the client side via Redux. In a production environment, scheduled posts would be persisted through a backend API and synced with a database.
+This project is an educational demonstration of frontend performance optimization and testing practices. Rendering behavior was observed using browser DevTools before and after applying memoization techniques. Testing was performed at both the state logic level (Redux reducers) and the component interaction level (React Testing Library).

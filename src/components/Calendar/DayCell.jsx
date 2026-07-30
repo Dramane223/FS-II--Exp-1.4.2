@@ -5,8 +5,9 @@ import PostEvent from './PostEvent';
 function DayCell({ date, isCurrentMonth, posts, onDayClick, onPostClick, onPostDrop }) {
   const [isDragOver, setIsDragOver] = useState(false);
 
+
   const handleDragOver = (e) => {
-    e.preventDefault(); // required to allow dropping
+    e.preventDefault();
     setIsDragOver(true);
   };
 
@@ -51,4 +52,4 @@ function DayCell({ date, isCurrentMonth, posts, onDayClick, onPostClick, onPostD
   );
 }
 
-export default DayCell;
+export default React.memo(DayCell);
