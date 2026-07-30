@@ -1,70 +1,49 @@
-# Getting Started with Create React App
+# DRAMANE TRAORE
+# 24BCY70270
+# Interactive Post Scheduling Calendar
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React application that demonstrates an interactive calendar interface for scheduling and managing social media posts, with drag-and-drop rescheduling.
 
-## Available Scripts
+## Features
+- Monthly calendar view with previous/next navigation
+- Posts mapped dynamically to their scheduled dates
+- Click on an empty date to create a new post
+- Click on an existing post to view, edit, or delete it
+- Drag-and-drop to reschedule posts between dates
+- Hover shadow effect on calendar cells for visual feedback
+- Centralized state management with Redux Toolkit
 
-In the project directory, you can run:
+## Demo Actions
+```text
+Create
+- Click any empty day cell
+- Fill in title, time, and platform
 
-### `npm start`
+Edit
+- Click an existing post
+- Update fields and save changes
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Delete
+- Click an existing post
+- Use the delete button in the modal
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Reschedule
+- Drag a post onto a different day cell
+```
 
-### `npm test`
+## Technologies
+- React
+- Redux Toolkit
+- date-fns
+- HTML5 Drag-and-Drop API
+- JavaScript
+- CSS
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Run the Project
+```bash
+npm install
+npm start
+```
 
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Note
+This project is an educational frontend-only demonstration of an interactive scheduling calendar. Post data is managed entirely on the client side via Redux. In a production environment, scheduled posts would be persisted through a backend API and synced with a database.
